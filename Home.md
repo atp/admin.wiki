@@ -23,4 +23,5 @@ Hostname mestre.if.usp.br
 ```
 )
 * Apache configurado para servir /var/www/atp.if.usp.br no raiz, reverse proxy manda /hub para 127.0.0.1:8080
-* node 26 instalado via https://nodesource.com/products/distributions 
+* node 26 instalado via https://nodesource.com/products/distributions
+* JupyterHub instalado via 
