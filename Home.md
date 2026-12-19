@@ -17,6 +17,6 @@ ProxyCommand ssh -4 mestre.if.usp.br -W143.107.131.60:22
 ```
 * Mudei senha de root e fiz o ssh um pouco mais seguro: https://serverkueche.de/en/tutorials/harden-ssh/. Agora só pode entrar com chave ssh.
 * Instalei unattended-upgrades e configurei segundo as recomendações aqui https://serverkueche.de/en/tutorials/unattended-upgrades-automatic-updates/
-* Apache configurado para servir /var/www/atp.if.usp.br no raiz, reverse proxy manda /hub para 127.0.0.1:8080
-* node 26 instalado via https://nodesource.com/products/distributions
-* JupyterHub instalado via 
+* Apache configurado para servir /var/www/atp.if.usp.br no raiz (a minha ideia é criar uma página estática lá), com um reverse proxy que manda atp.if.usp.br/jhub para 127.0.0.1:8080
+* node 26 instalado via https://nodesource.com/products/distributions. Mas deu problema imediatamente: a 1a atualização de segurança não rodou neste VM. Tirei e instalei 20 via o apt install nodejs npm mesmo (isso traz 800MB de pacotes, mas paciência).
+* JupyterHub instalado num venv em /opt/jupyterhub. Coloquei num service do systemd e deve sobreviver reboots.
